@@ -12,6 +12,8 @@ component AsyncFifoReadMonitor
 	clear: bool
 	valid: bool
 	data: byte
+	readCleared: bool
+	empty: bool
 
 	// Scoreboard state owned only by Observe.
 	count: uint
@@ -24,13 +26,17 @@ component AsyncFifoReadMonitor
 		domain: IContext,
 		clear: bool,
 		valid: bool,
-		data: byte
+		data: byte,
+		readCleared: in bool,
+		empty: in bool
 	)
 	{
 		this.clear = clear
 		context = domain
 		this.valid = valid
 		this.data = data
+		this.readCleared = readCleared
+		this.empty = empty
 	}
 
 	/**
@@ -58,6 +64,18 @@ component AsyncFifoReadMonitor
 	public fn GetCount() uint
 	{
 		return count
+	}
+
+	/** Read-domain status is sampled here and returned through a synchronized call. */
+	public fn IsReadCleared() bool
+	{
+		return readCleared
+	}
+
+	/** Reports the read endpoint's empty status without a raw cross-domain read. */
+	public fn IsEmpty() bool
+	{
+		return empty
 	}
 
 	/**

@@ -41,7 +41,9 @@ component AsyncFifoTest
 			readContext,
 			clearBoth,
 			fifo.popValid,
-			fifo.popData
+			fifo.popData,
+			fifo.readCleared,
+			fifo.empty
 		)
 	}
 
@@ -56,7 +58,8 @@ component AsyncFifoTest
 		clearBoth = true
 		Simulation.Wait(20)
 		assert fifo.writeCleared
-		assert fifo.readCleared
+		var readCleared = sync monitor.IsReadCleared()
+		assert readCleared
 		clearBoth = false
 		Simulation.Wait(20)
 		push = true
@@ -68,7 +71,8 @@ component AsyncFifoTest
 		Simulation.Wait(60)
 		pop = false
 		Simulation.Wait(20)
-		assert fifo.empty
+		var empty = sync monitor.IsEmpty()
+		assert empty
 		var first = sync monitor.GetCount()
 		assert first == 4
 		var firstBadData = sync monitor.HasBadData()
