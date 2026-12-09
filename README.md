@@ -14,8 +14,13 @@ thin inherited aliases and do not retain or duplicate another capacity's memory.
 
 ```toml
 [dependencies]
-Livt.Collections = "1.4.5"
+Livt.Collections = "1.4.6"
 ```
+
+Version 1.4.6 updates asynchronous FIFO verification to observe read-domain
+status through synchronized monitor calls and makes concurrent queue retry loops
+explicitly scheduled. Public APIs, storage layouts and transfer timing are
+unchanged. See the [changelog](CHANGELOG.md) for release details.
 
 Version 1.4.5 preserves asynchronous FIFO signal origins through constructor
 wiring and read/write endpoint ports. Public constructor calls and transfer

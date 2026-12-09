@@ -37,6 +37,14 @@ that core with scheduled calls and arbitration; it is more convenient for
 application logic but introduces additional control state and call latency.
 Neither component crosses clock domains.
 
+Keep retry loops around scheduled queue calls outside an explicit `state { }`
+block. This lets each call complete and other producers or consumers make
+progress before the next attempt. An explicit state represents one clock step;
+it is not a suitable place to wait for queue space or data to become available.
+See `tests/queue/ConcurrentQueueTest.lvt` for two producers and one consumer
+using scheduled retry loops to exercise backpressure and preserve each
+producer's ordering.
+
 ## Stack
 
 ```livt

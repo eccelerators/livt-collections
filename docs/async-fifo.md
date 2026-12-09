@@ -159,6 +159,12 @@ livt test
 ```
 
 `AsyncFifoTest` exercises independent write/read contexts and coordinated clear.
+Its read-domain monitor samples `readCleared` and `empty` in the owning context.
+The test obtains those values with `sync monitor.IsReadCleared()` and
+`sync monitor.IsEmpty()` instead of reading the FIFO's read-domain fields
+directly from the write domain. This keeps the test's status observations
+explicitly synchronized; it does not change the FIFO's data-transfer protocol.
+
 `AsyncFifoTransferEdgeTest` isolates port timing with a shared clock, changing
 payloads, request gaps, full backpressure and repeated pointer wraparound. It
 checks acceptance before the edge and response validity exactly one edge later.

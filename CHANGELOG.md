@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.6
+
+### Changed
+
+- Observe asynchronous FIFO read-domain clear and empty status through
+  synchronized monitor calls in the test suite.
+- Use scheduled producer and consumer retry loops in concurrent queue tests,
+  preserving backpressure and per-producer ordering checks.
+- Clarify domain-local status observation and scheduling of queue retry loops
+  in the usage guides.
+
+### Compatibility
+
+- Public collection APIs, storage layouts and transfer timing are unchanged.
+- No package dependencies are required.
+
 ## 1.4.5
 
 ### Changed
